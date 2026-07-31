@@ -251,14 +251,18 @@ export function calculate(input: InputData): {
       }
 
       // Percentage vs premium basis
+      const totalSV =
+      (guaranteedSV ?? 0) + (nonGuaranteedSV ?? 0);
+
       const guaranteedPct =
-        guaranteedSV !== null && basisPremium > 0
-          ? (guaranteedSV / basisPremium) * 100
-          : null;
+      guaranteedSV !== null && totalSV > 0
+      ? (guaranteedSV / totalSV) * 100
+      : null;
+
       const nonGuaranteedPct =
-        nonGuaranteedSV !== null && basisPremium > 0
-          ? (nonGuaranteedSV / basisPremium) * 100
-          : null;
+      nonGuaranteedSV !== null && totalSV > 0
+      ? (nonGuaranteedSV / totalSV) * 100
+      : null;
 
       const guaranteedGainLoss =
         guaranteedSV !== null ? guaranteedSV - basisPremium : null;
