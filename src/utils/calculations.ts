@@ -146,9 +146,9 @@ export function calculateCumulativeInterest(
  * Cash flow model:
  *   t=0:   -(discountedPremium - loanAmount)  [client's initial outlay, negative = outflow]
  *   t=1..year-1: -annualInterest              [annual interest payment]
- *   t=year:  surrenderValue - loanAmount - cumulativeInterest (simple)
- *            OR surrenderValue - loanAmount (compound, since interest is rolled up)
- *            [net receipt after repaying loan + outstanding interest]
+ *   t=year:  surrenderValue - loanAmount - annualInterest (simple)
+ *            [net receipt after repaying loan principal AND paying final year interest]
+ *            OR surrenderValue - loanAmount * (1+rate)^year (compound, rolled-up balance)
  *
  * For compound mode, the final outflow includes the rolled-up balance
  * because interest is NOT paid annually — it's all settled at the end.
@@ -173,8 +173,8 @@ export function buildCashFlows(
     for (let t = 1; t < year; t++) {
       flows.push(-annualInterest);
     }
-    // t=year: receive SV, repay loan principal (interest already paid)
-    flows.push(surrenderValue - loanAmount);
+    // t=year: receive SV, repay loan principal, also pay this year's interest
+    flows.push(surrenderValue - loanAmount - annualInterest);
   } else {
     // Compound mode: no annual interest payments, all settled at end
     for (let t = 1; t < year; t++) {

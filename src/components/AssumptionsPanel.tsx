@@ -130,7 +130,7 @@ const AssumptionsPanel: React.FC<Props> = ({ input, summary, isDark }) => {
               </p>
               <p>
                 <span className="font-semibold text-emerald-500">第 n 年流入：</span>
-                {' '} 退保價值 - 貸款本金 = SV - {formatCurrency(input.loanAmount)}（利息已逐年支付）
+                {' '} 退保價值 - 貸款本金 - 年利息 = SV - {formatCurrency(input.loanAmount)} - {formatCurrency(summary.annualInterest)}（連同當年利息一併結算）
               </p>
             </>
           ) : (
